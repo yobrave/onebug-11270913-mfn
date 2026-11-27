@@ -19,7 +19,7 @@ def run(plan: Plan) -> dict:
     base = pathlib.Path(__file__).resolve().parent
     roast = (base / plan.src_name).read_text(encoding="utf-8").strip()
     low, high = plan.span
-    good = low <= len(roast) <= high
+    good = low <= len(roast) <= high and roast != ""
     if good:
         target = pathlib.Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "out")
         target.mkdir(parents=True, exist_ok=True)
